@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference — CameliaamIP</title>
+  <meta name="description" content="Developer API reference and interactive playground for CameliaamIP JSON and plain-text endpoints." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/icon.png" alt="CameliaamIP" />
+        <span>CameliaamIP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">My IP</a>
+        <a class="nav-link" href="/lookup/">IP Lookup</a>
+        <a class="nav-link" href="/leak-test/">Leak Test</a>
+        <a class="nav-link" href="/dns/">DNS Lookup</a>
+        <a class="nav-link" href="/api-docs/">API</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+        </button>
+        <button class="btn btn-icon menu-toggle" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-shell" id="mobileNavShell">
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a class="nav-link" href="/">My IP</a>
+        <a class="nav-link" href="/lookup/">IP Lookup</a>
+        <a class="nav-link" href="/leak-test/">Leak Test</a>
+        <a class="nav-link" href="/dns/">DNS Lookup</a>
+        <a class="nav-link" href="/api-docs/">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <div class="page-eyebrow"><span class="status-dot"></span>Open CORS · Zero API Key · Live JSON</div>
+          <h1 class="page-title">Developer API &amp; CLI Reference</h1>
+          <p class="page-sub">Query live IP details, BGP/ASN lookups, and DNS/PTR records directly from scripts, apps, or terminal workflows.</p>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-header"><span class="card-title">Endpoints</span></div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Path</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge info">GET</span></td>
+                <td class="mono">/api</td>
+                <td>Full JSON report for the caller's IP, location, ASN, BGP prefix, PTR, and privacy status</td>
+              </tr>
+              <tr>
+                <td><span class="badge info">GET</span></td>
+                <td class="mono">/api/raw</td>
+                <td>Plain-text public IP address (ideal for scripts)</td>
+              </tr>
+              <tr>
+                <td><span class="badge info">GET</span></td>
+                <td class="mono">/api/lookup?q=&lt;ip|domain&gt;</td>
+                <td>IPv4, IPv6, or domain lookup with BGP prefix, ASN, RIR, and reverse PTR</td>
+              </tr>
+              <tr>
+                <td><span class="badge info">GET</span></td>
+                <td class="mono">/api/dns?name=&lt;domain|ip&gt;&amp;type=ALL</td>
+                <td>Live DNS lookup across A, AAAA, MX, TXT, NS, CNAME, SOA, CAA, and reverse IP PTR</td>
+              </tr>
+              <tr>
+                <td><span class="badge info">GET</span></td>
+                <td class="mono">/api/health</td>
+                <td>Service health and version status</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid-2 mt-2">
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">cURL Examples</span>
+            <button type="button" class="btn btn-sm" data-copy-target="curlCode">Copy</button>
+          </div>
+          <div class="card-pad">
+            <pre class="code-block" id="curlCode" data-origin># Get your public IP (plain text)
+curl -s https://cameliaamip.com/api/raw
+
+# Get full JSON report
+curl -s https://cameliaamip.com/api
+
+# Lookup an IP or domain
+curl -s "https://cameliaamip.com/api/lookup?q=aparat.com"
+
+# Inspect DNS records or reverse IP PTR
+curl -s "https://cameliaamip.com/api/dns?name=github.com&amp;type=A"
+curl -s "https://cameliaamip.com/api/dns?name=8.8.8.8&amp;type=PTR"</pre>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Interactive Playground</span>
+          </div>
+          <div class="card-pad">
+            <div class="search-bar">
+              <select id="playgroundEndpoint" class="select-field" style="flex:1 1 200px;">
+                <option value="/api">GET /api</option>
+                <option value="/api/raw">GET /api/raw</option>
+                <option value="/api/lookup?q=8.8.8.8">GET /api/lookup?q=8.8.8.8</option>
+                <option value="/api/lookup?q=aparat.com">GET /api/lookup?q=aparat.com</option>
+                <option value="/api/dns?name=github.com&type=A">GET /api/dns?name=github.com&amp;type=A</option>
+                <option value="/api/dns?name=8.8.8.8&type=PTR">GET /api/dns?name=8.8.8.8&amp;type=PTR</option>
+                <option value="/api/health">GET /api/health</option>
+              </select>
+              <button type="button" id="runPlaygroundBtn" class="btn btn-primary">Send Request</button>
+            </div>
+            <pre class="code-block mt-1" id="playgroundOutput" style="max-height:260px;">Click "Send Request" to inspect a live API response.</pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>CameliaamIP</strong> · Instant IP &amp; Network Intelligence · Zero Tracking</div>
+      <div class="footer-links">
+        <a href="/">My IP</a>
+        <a href="/lookup/">IP Lookup</a>
+        <a href="/leak-test/">Leak Test</a>
+        <a href="/dns/">DNS Lookup</a>
+        <a href="https://github.com/TernuxPJ/CameliaamIP" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/api-docs.js"></script>
+</body>
+</html>

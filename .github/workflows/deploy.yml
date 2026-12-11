@@ -1,0 +1,37 @@
+name: Deploy CameliaamIP to Cloudflare Workers
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test-and-deploy:
+    name: Verify & Deploy Worker
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check & unit tests
+        run: |
+          npm run lint:syntax
+          npm test
+
+      - name: Install Wrangler 4 & Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "2d7cbbc5263024d276cd839f349d8b54"
+        run: |
+          npm install --no-audit --no-fund
+          npx wrangler deploy

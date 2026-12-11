@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP &amp; Domain Lookup — CameliaamIP</title>
+  <meta name="description" content="Lookup any public IPv4, IPv6 address, or domain name to inspect ISP, ASN, BGP prefix, reverse hostname, country, and security classification." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/icon.png" alt="CameliaamIP" />
+        <span>CameliaamIP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">My IP</a>
+        <a class="nav-link" href="/lookup/">IP Lookup</a>
+        <a class="nav-link" href="/leak-test/">Leak Test</a>
+        <a class="nav-link" href="/dns/">DNS Lookup</a>
+        <a class="nav-link" href="/api-docs/">API</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+        </button>
+        <button class="btn btn-icon menu-toggle" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-shell" id="mobileNavShell">
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a class="nav-link" href="/">My IP</a>
+        <a class="nav-link" href="/lookup/">IP Lookup</a>
+        <a class="nav-link" href="/leak-test/">Leak Test</a>
+        <a class="nav-link" href="/dns/">DNS Lookup</a>
+        <a class="nav-link" href="/api-docs/">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <div class="page-eyebrow"><span class="status-dot"></span>IP &amp; Domain Intelligence</div>
+          <h1 class="page-title">IP Address Lookup</h1>
+          <p class="page-sub">Inspect any public IPv4, IPv6 address, or domain name for ISP, ASN, BGP prefix, reverse PTR hostname, location, and network classification.</p>
+        </div>
+      </div>
+
+      <section class="card card-pad">
+        <form id="lookupForm" class="search-bar">
+          <input
+            type="text"
+            id="lookupInput"
+            class="input-field"
+            placeholder="Enter IPv4, IPv6, or domain (e.g. 8.8.8.8, github.com, aparat.com)"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="lookupBtn" class="btn btn-primary">Lookup</button>
+        </form>
+
+        <div class="chip-row">
+          <span class="kv-k" style="font-size:12px;">Examples:</span>
+          <button type="button" class="chip" data-sample="1.1.1.1">1.1.1.1</button>
+          <button type="button" class="chip" data-sample="8.8.8.8">8.8.8.8</button>
+          <button type="button" class="chip" data-sample="github.com">github.com</button>
+          <button type="button" class="chip" data-sample="aparat.com">aparat.com</button>
+          <button type="button" class="chip" data-sample="2606:4700::1">2606:4700::1</button>
+        </div>
+
+        <div id="recentHistory" class="chip-row"></div>
+      </section>
+
+      <div id="lookupOutput" class="hidden mt-2"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>CameliaamIP</strong> · Instant IP &amp; Network Intelligence · Zero Tracking</div>
+      <div class="footer-links">
+        <a href="/">My IP</a>
+        <a href="/leak-test/">Leak Test</a>
+        <a href="/dns/">DNS Lookup</a>
+        <a href="/api-docs/">API</a>
+        <a href="https://github.com/TernuxPJ/CameliaamIP" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/lookup.js"></script>
+</body>
+</html>

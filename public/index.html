@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CameliaamIP — What Is My IP Address? Instant IP &amp; Network Lookup</title>
+  <meta name="description" content="Find your public IPv4 and IPv6 address, ISP, ASN, location, hostname, and privacy status instantly with CameliaamIP." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/icon.png" alt="CameliaamIP" />
+        <span>CameliaamIP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">My IP</a>
+        <a class="nav-link" href="/lookup/">IP Lookup</a>
+        <a class="nav-link" href="/leak-test/">Leak Test</a>
+        <a class="nav-link" href="/dns/">DNS Lookup</a>
+        <a class="nav-link" href="/api-docs/">API</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+        </button>
+        <button class="btn btn-icon menu-toggle" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-shell" id="mobileNavShell">
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a class="nav-link" href="/">My IP</a>
+        <a class="nav-link" href="/lookup/">IP Lookup</a>
+        <a class="nav-link" href="/leak-test/">Leak Test</a>
+        <a class="nav-link" href="/dns/">DNS Lookup</a>
+        <a class="nav-link" href="/api-docs/">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div id="loadingState" class="card card-pad">
+        <div class="skeleton" style="width:24%;height:18px;"></div>
+        <div class="skeleton mt-1" style="width:58%;height:48px;"></div>
+        <div class="skeleton mt-2" style="height:220px;"></div>
+      </div>
+
+      <div id="dashboardContent" class="hidden">
+        <!-- Main IP Spotlight -->
+        <section class="hero-panel">
+          <div class="hero-top">
+            <div>
+              <div class="page-eyebrow"><span class="status-dot"></span>My IP Information</div>
+              <h1 class="page-title">What Is My IP Address?</h1>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="copyIpBtn" type="button">Copy IP</button>
+              <button class="btn" id="refreshBtn" type="button">Refresh</button>
+              <button class="btn" id="exportJsonBtn" type="button">JSON</button>
+            </div>
+          </div>
+
+          <div class="ip-showcase">
+            <div class="ip-box ip-box-primary">
+              <div class="ip-box-head">
+                <span class="ip-box-label">IPv4 Address</span>
+                <span class="badge info" id="heroVersion">IPv4</span>
+              </div>
+              <div class="hero-ip" id="heroIpv4">0.0.0.0</div>
+            </div>
+            <div class="ip-box">
+              <div class="ip-box-head">
+                <span class="ip-box-label">IPv6 Address</span>
+                <div style="display:flex;align-items:center;gap:0.4rem;">
+                  <span class="badge" id="heroV6Badge">IPv6</span>
+                  <button class="btn btn-sm" id="copyIpv6Btn" type="button">Copy</button>
+                </div>
+              </div>
+              <div class="hero-ip-secondary" id="heroIpv6">Not Detected</div>
+            </div>
+          </div>
+
+          <div class="hero-location-bar">
+            <div class="hero-location-main">
+              <span id="statCountry">-</span>
+              <span class="hero-location-sep">·</span>
+              <span id="statLocation">-</span>
+              <span class="hero-location-sep">·</span>
+              <span id="statIsp" style="color:var(--accent-bright);">-</span>
+            </div>
+            <div id="heroRiskBadge"></div>
+          </div>
+
+          <form id="quickLookupForm" class="quick-lookup-wrap search-bar">
+            <input
+              type="text"
+              id="quickLookupInput"
+              class="input-field"
+              placeholder="Lookup any IP address or domain (e.g. 8.8.8.8, github.com, aparat.com)"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Lookup IP</button>
+          </form>
+        </section>
+
+        <!-- Unified IP Details Card (2-Column Split) -->
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              My IP Address Details
+            </span>
+            <span class="badge" id="netTypeBadge">Public</span>
+          </div>
+          <div class="details-split">
+            <div class="details-col">
+              <div class="details-subhead">Network &amp; ISP</div>
+              <div class="kv-row"><span class="kv-k">ISP</span><span class="kv-v" id="netIsp">-</span></div>
+              <div class="kv-row"><span class="kv-k">Organization</span><span class="kv-v" id="netOrg">-</span></div>
+              <div class="kv-row"><span class="kv-k">ASN</span><span class="kv-v mono" id="netAsn">-</span></div>
+              <div class="kv-row"><span class="kv-k">BGP Prefix</span><span class="kv-v mono" id="netPrefix">-</span></div>
+              <div class="kv-row"><span class="kv-k">Hostname (PTR)</span><span class="kv-v mono" id="netPtr">-</span></div>
+              <div class="kv-row"><span class="kv-k">Registry (RIR)</span><span class="kv-v mono" id="netRir">-</span></div>
+            </div>
+            <div class="details-col">
+              <div class="details-subhead">Location</div>
+              <div class="kv-row"><span class="kv-k">Country</span><span class="kv-v" id="geoCountry">-</span></div>
+              <div class="kv-row"><span class="kv-k">State / Region</span><span class="kv-v" id="geoRegion">-</span></div>
+              <div class="kv-row"><span class="kv-k">City</span><span class="kv-v" id="geoCity">-</span></div>
+              <div class="kv-row"><span class="kv-k">Postal Code</span><span class="kv-v mono" id="geoPostal">-</span></div>
+              <div class="kv-row"><span class="kv-k">Timezone</span><span class="kv-v mono" id="geoTz">-</span></div>
+              <div class="kv-row"><span class="kv-k">Coordinates</span><span class="kv-v mono" id="geoCoords">-</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Privacy & Connection Row -->
+        <div class="grid-2 mt-2">
+          <section class="card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Privacy &amp; Security Check
+              </span>
+              <a class="btn btn-sm" href="/leak-test/">Leak Test →</a>
+            </div>
+            <div class="card-body">
+              <div class="kv-row"><span class="kv-k">Risk Level</span><span class="kv-v" id="secRisk">-</span></div>
+              <div class="kv-row"><span class="kv-k">Proxy / VPN</span><span class="kv-v" id="secProxy">-</span></div>
+              <div class="kv-row"><span class="kv-k">Tor Exit Node</span><span class="kv-v" id="secTor">-</span></div>
+              <div class="kv-row"><span class="kv-k">Assignment</span><span class="kv-v" id="secDc">-</span></div>
+              <div class="kv-row"><span class="kv-k">Threat Score</span><span class="kv-v mono" id="secThreat">-</span></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <span class="card-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                Browser &amp; Connection
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="kv-row"><span class="kv-k">Operating System</span><span class="kv-v" id="sysOs">-</span></div>
+              <div class="kv-row"><span class="kv-k">Browser</span><span class="kv-v" id="sysBrowser">-</span></div>
+              <div class="kv-row"><span class="kv-k">Protocol / TLS</span><span class="kv-v mono" id="sysProto">-</span></div>
+              <div class="kv-row kv-stack">
+                <span class="kv-k">User-Agent</span>
+                <span class="kv-v mono" id="sysUa">-</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>CameliaamIP</strong> · Instant IP &amp; Network Intelligence · Zero Tracking</div>
+      <div class="footer-links">
+        <a href="/lookup/">IP Lookup</a>
+        <a href="/leak-test/">Leak Test</a>
+        <a href="/dns/">DNS Lookup</a>
+        <a href="/api-docs/">API</a>
+        <a href="https://github.com/TernuxPJ/CameliaamIP" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

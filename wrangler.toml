@@ -1,0 +1,13 @@
+name = "cameliaam-ip"
+main = "src/index.js"
+account_id = "2d7cbbc5263024d276cd839f349d8b54"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[observability]
+enabled = true

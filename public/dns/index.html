@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNS &amp; Reverse PTR Lookup — CameliaamIP</title>
+  <meta name="description" content="Query live A, AAAA, MX, TXT, NS, CNAME, SOA, CAA, and reverse IP PTR DNS records instantly." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/icon.png" alt="CameliaamIP" />
+        <span>CameliaamIP</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/">My IP</a>
+        <a class="nav-link" href="/lookup/">IP Lookup</a>
+        <a class="nav-link" href="/leak-test/">Leak Test</a>
+        <a class="nav-link" href="/dns/">DNS Lookup</a>
+        <a class="nav-link" href="/api-docs/">API</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+        </button>
+        <button class="btn btn-icon menu-toggle" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-shell" id="mobileNavShell">
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a class="nav-link" href="/">My IP</a>
+        <a class="nav-link" href="/lookup/">IP Lookup</a>
+        <a class="nav-link" href="/leak-test/">Leak Test</a>
+        <a class="nav-link" href="/dns/">DNS Lookup</a>
+        <a class="nav-link" href="/api-docs/">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <div class="page-eyebrow"><span class="status-dot"></span>Live DNS-over-HTTPS</div>
+          <h1 class="page-title">DNS &amp; Reverse PTR Lookup</h1>
+          <p class="page-sub">Inspect live DNS records and TTL values for any domain, or enter an IPv4/IPv6 address for instant reverse PTR hostname lookup.</p>
+        </div>
+      </div>
+
+      <section class="card card-pad">
+        <form id="dnsForm" class="search-bar">
+          <input
+            type="text"
+            id="dnsInput"
+            class="input-field"
+            placeholder="Enter domain or IP for PTR (e.g. github.com, 8.8.8.8)"
+            autocomplete="off"
+            required
+          />
+          <select id="dnsType" class="select-field" aria-label="Record Type">
+            <option value="ALL">ALL Records</option>
+            <option value="A">A (IPv4)</option>
+            <option value="AAAA">AAAA (IPv6)</option>
+            <option value="MX">MX (Mail)</option>
+            <option value="TXT">TXT</option>
+            <option value="NS">NS</option>
+            <option value="CNAME">CNAME</option>
+            <option value="SOA">SOA</option>
+            <option value="CAA">CAA</option>
+            <option value="PTR">PTR (Reverse IP)</option>
+          </select>
+          <button type="submit" id="dnsBtn" class="btn btn-primary">Query DNS</button>
+        </form>
+
+        <div class="chip-row">
+          <span class="kv-k" style="font-size:12px;">Quick queries:</span>
+          <button type="button" class="chip" data-dns-sample="github.com">github.com</button>
+          <button type="button" class="chip" data-dns-sample="google.com">google.com</button>
+          <button type="button" class="chip" data-dns-sample="8.8.8.8">8.8.8.8 (PTR)</button>
+          <button type="button" class="chip" data-dns-sample="aparat.com">aparat.com</button>
+        </div>
+      </section>
+
+      <div id="dnsOutput" class="hidden mt-2"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>CameliaamIP</strong> · Instant IP &amp; Network Intelligence · Zero Tracking</div>
+      <div class="footer-links">
+        <a href="/">My IP</a>
+        <a href="/lookup/">IP Lookup</a>
+        <a href="/leak-test/">Leak Test</a>
+        <a href="/api-docs/">API</a>
+        <a href="https://github.com/TernuxPJ/CameliaamIP" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dns.js"></script>
+</body>
+</html>

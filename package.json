@@ -1,0 +1,20 @@
+{
+  "name": "cameliaam-ip",
+  "version": "1.0.0",
+  "description": "CameliaamIP — Autonomous Cloudflare Edge IP, Domain, DNS & WebRTC Leak Intelligence",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/worker.test.mjs",
+    "lint:syntax": "node --check src/index.js src/config/constants.js src/data/operators.js src/utils/http.js src/utils/validators.js src/utils/ipMath.js src/utils/userAgent.js src/services/dns.js src/services/resolver.js src/services/reportBuilder.js src/handlers/self.js src/handlers/lookup.js src/handlers/dns.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
